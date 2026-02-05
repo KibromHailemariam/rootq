@@ -166,4 +166,66 @@ git log
    - **DO NOT** check "Initialize with README" (you already have files)
 5. Click **"Create repository"**
 
-### Option B: Using GitHub CLI (if installed
+### Option B: Using GitHub CLI (if installed)
+
+```bash
+gh repo create credit-scoring-model --public --source=. --remote=origin
+```
+
+---
+
+## Step 8: Connect Local Repository to GitHub
+
+**After creating the repository, GitHub shows you commands. Use these:**
+
+```bash
+# Add remote repository
+git remote add origin https://github.com/YOUR_USERNAME/credit-scoring-model.git
+
+# Verify remote
+git remote -v
+```
+
+**Replace `YOUR_USERNAME` with your actual GitHub username!**
+
+---
+
+## Step 9: Push to GitHub
+
+```bash
+# Push to GitHub (first time)
+git push -u origin main
+```
+
+**If you get an error about "master" vs "main":**
+
+```bash
+# Rename branch to main
+git branch -M main
+
+# Then push
+git push -u origin main
+```
+
+**You'll be asked for GitHub credentials:**
+- Username: Your GitHub username
+- Password: Use a **Personal Access Token** (not your password!)
+
+---
+
+## Step 10: Create Personal Access Token (If Needed)
+
+**GitHub no longer accepts passwords for git operations. You need a token.**
+
+1. Go to https://github.com/settings/tokens
+2. Click **"Generate new token"** → **"Generate new token (classic)"**
+3. Give it a name: "Git Push Token"
+4. Select scopes:
+   - ✓ **repo** (all)
+5. Click **"Generate token"**
+6. **COPY THE TOKEN** (you won't see it again!)
+7. Use this token as your password when pushing
+
+---
+
+## Step 11: Verify Upl
